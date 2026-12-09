@@ -868,3 +868,28 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 0; bo
 }
 /* Netlify 배지가 있을 때: 하단 버튼바를 배지 위로 올리고, 배지는 바 아래 띠에 위치 */
 html.has-nl-badge .site-footer { padding-bottom: calc(56px + 64px); }
+
+/* ---------- 통화 단가 단계 ---------- */
+.tier { margin-top: 40px; padding: 30px; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--vol); display: grid; gap: 22px; }
+.tier-head { display: grid; gap: 10px; }
+.tier-head h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); text-wrap: balance; }
+.tier-head p { color: var(--ink-2); max-width: 68ch; }
+.tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tier-c { display: grid; gap: 3px; padding: 14px 16px; border-radius: var(--r-s); background: var(--bg-2); box-shadow: 0 0 0 1px var(--line) inset; }
+.tier-c span { font-size: var(--t-xs); color: var(--ink-3); font-weight: 700; }
+.tier-c b { font-size: 1.05rem; color: var(--rose-2); }
+.tier-c small { font-size: var(--t-xs); color: var(--ink-2); }
+.tier-c:first-child { background: var(--surface); }
+.tier-c:first-child b { color: var(--ink); }
+.tier-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tier-n { padding: 18px 20px; border-radius: var(--r-m); box-shadow: 0 0 0 1px var(--line-2) inset; display: grid; gap: 8px; align-content: start; }
+.tier-n h4 { font-size: var(--t-m); }
+.tier-n ul { margin: 0; padding-left: 1.1em; display: grid; gap: 7px; font-size: var(--t-s); color: var(--ink-2); }
+.tier-n li b { color: var(--ink); }
+.tier-src { font-size: var(--t-xs); color: var(--ink-3); }
+@media (max-width: 760px) {
+  .tier { padding: 22px 18px; margin-top: 28px; }
+  .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tier-c:first-child { grid-column: 1 / -1; }
+  .tier-notes { grid-template-columns: 1fr; }
+}
