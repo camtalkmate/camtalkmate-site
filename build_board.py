@@ -136,6 +136,7 @@ def page_shell(title, desc, canonical, body, extra_head="", depth=2):
     <a class="logo" href="{up}" aria-label="홈으로"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="38" cy="38" r="10" fill="#fff"/><circle cx="62" cy="38" r="10" fill="#fff" fill-opacity=".85"/><path d="M20 74c0-11 8-19 18-19s18 8 18 19z" fill="#fff"/><path d="M44 74c0-11 8-19 18-19s18 8 18 19z" fill="#fff" fill-opacity=".85"/></svg></span><span><span data-text="brand.name">{BRAND}</span><small data-text="brand.agencyLabel">캠톡 공식 에이전시</small></span></a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="{up}">홈</a>
+      <a href="{up}guide" class="nav-board">가이드</a>
       <a href="{up}board/" class="nav-board">게시판</a>
       <a href="{up}#faq">FAQ</a>
     </nav>
@@ -153,7 +154,7 @@ def page_shell(title, desc, canonical, body, extra_head="", depth=2):
   <div class="wrap">
     <div class="foot-top">
       <a class="logo" href="{up}"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="38" cy="38" r="10" fill="#fff"/><circle cx="62" cy="38" r="10" fill="#fff" fill-opacity=".85"/><path d="M20 74c0-11 8-19 18-19s18 8 18 19z" fill="#fff"/><path d="M44 74c0-11 8-19 18-19s18 8 18 19z" fill="#fff" fill-opacity=".85"/></svg></span><span data-text="brand.name">{BRAND}</span></a>
-      <nav class="foot-links" aria-label="하단 메뉴"><a href="{up}">홈</a><a href="{up}board/">게시판</a><a href="{up}#faq">자주 묻는 질문</a><a href="{up}#contact">상담 · 시작</a><a href="{up}privacy">개인정보 처리방침</a></nav>
+      <nav class="foot-links" aria-label="하단 메뉴"><a href="{up}">홈</a><a href="{up}guide">가이드</a><a href="{up}board/">게시판</a><a href="{up}#faq">자주 묻는 질문</a><a href="{up}#contact">상담 · 시작</a><a href="{up}privacy">개인정보 처리방침</a></nav>
     </div>
     <div class="foot-info">
       <span>상호 <span data-text="company.name"></span></span><span>대표 <span data-text="company.ceo"></span></span><span>사업자등록번호 <span data-text="company.bizNo"></span></span><span data-optional>통신판매업신고 <span data-text="company.ecommerceNo"></span></span><span>주소 <span data-text="company.address"></span></span>
@@ -251,7 +252,7 @@ def build():
 
     # 4) sitemap.xml
     today = datetime.date.today().isoformat()
-    urls = [(SITE + "/", today, "1.0"), (SITE + "/board/", posts[0]["date"] if posts else today, "0.8")] + [(p["url"], p["date"], "0.7") for p in posts]
+    urls = [(SITE + "/", today, "1.0"), (SITE + "/guide", today, "0.9"), (SITE + "/board/", posts[0]["date"] if posts else today, "0.8")] + [(p["url"], p["date"], "0.7") for p in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         "  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % u for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
