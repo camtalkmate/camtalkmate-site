@@ -351,10 +351,9 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 0; bo
 .res-main .lbl { font-size: var(--t-s); color: rgba(255,255,255,.9); }
 .res-main .val { font-family: var(--f-num); font-variant-numeric: tabular-nums; font-weight: 800; font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.2rem); letter-spacing: -.04em; line-height: 1.02; text-shadow: 0 4px 16px rgba(150,20,60,.25); }
 .res-main .val small { font-family: var(--f-body); font-size: .36em; font-weight: 700; color: rgba(255,255,255,.85); margin-left: 4px; letter-spacing: 0; }
-.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid rgba(255,255,255,.3); }
-.res-grid div { padding: 16px 0; display: grid; gap: 2px; }
-.res-grid div:nth-child(2n) { padding-left: 18px; border-left: 1px solid rgba(255,255,255,.3); }
-.res-grid div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.3); }
+.res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid rgba(255,255,255,.3); }
+.res-grid div { padding: 16px 0; display: grid; gap: 2px; min-width: 0; }
+.res-grid div + div { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.3); }
 .res-grid dt { font-size: var(--t-xs); color: rgba(255,255,255,.85); }
 .res-grid dd { margin: 0; font-family: var(--f-num); font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.25rem; }
 .res-formula { font-size: var(--t-xs); color: rgba(255,255,255,.92); line-height: 1.75; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.18); }

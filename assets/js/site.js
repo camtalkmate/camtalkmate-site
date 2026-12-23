@@ -249,12 +249,10 @@
       var giftH = st.gift ? R.giftPerHour : 0;
       var hourly = callH + giftH;
       var daily = hourly * st.hours, weekly = daily * st.days, monthly = weekly * R.weeksPerMonth;
-      var minMonthly = R.minWage * st.hours * st.days * R.weeksPerMonth;
       $("#rMonthly").textContent = won(monthly);
       $("#rDaily").textContent = won(daily) + "원";
       $("#rWeekly").textContent = won(weekly) + "원";
       $("#rHourly").textContent = won(hourly) + "원";
-      $("#rVs").textContent = (monthly / minMonthly).toFixed(1) + "배";
       $("#rFormula").innerHTML =
         "통화 <b>60분</b> × <b>" + won(R.perMinute) + "원</b>" +
         (st.gift ? " + 선물 <b>" + won(R.giftPerHour) + "원</b>" : "") + " = 통화 1시간당 <b>" + won(hourly) + "원</b><br>" +
