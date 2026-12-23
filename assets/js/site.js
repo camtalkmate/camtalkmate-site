@@ -226,8 +226,8 @@
   /* ---------- 수익 계산기 ---------- */
   var calc = $("#calc");
   if (calc) {
-    var st = { hours: 3, days: 5, x: 1, ratio: Math.round(R.callRatio * 100), gift: true };
-    var hours = $("#cHours"), ratio = $("#cRatio"), giftCb = $("#cGift");
+    var st = { hours: 2, days: 5, x: 1, gift: true };
+    var hours = $("#cHours"), giftCb = $("#cGift");
     var fill = function (el) { var p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty("--p", p + "%"); };
     var segs = function (wrapId, values, fmt, key) {
       var w = $(wrapId); if (!w) return;
@@ -242,11 +242,10 @@
     segs("#cDays", [1, 2, 3, 4, 5, 6, 7], function (v) { return v + "일"; }, "days");
 
     var run = function () {
-      st.hours = parseFloat(hours.value); st.ratio = parseInt(ratio.value, 10); st.gift = giftCb.checked;
+      st.hours = parseFloat(hours.value); st.gift = giftCb.checked;
       $("#oHours").textContent = (st.hours % 1 ? st.hours.toFixed(1) : st.hours) + "시간";
-      $("#oRatio").textContent = st.ratio + "%";
-      fill(hours); fill(ratio);
-      var callH = 60 * (st.ratio / 100) * R.perMinute * st.x;
+      fill(hours);
+      var callH = 60 * R.perMinute * st.x; // 통화 1시간 기준
       var giftH = st.gift ? R.giftPerHour : 0;
       var hourly = callH + giftH;
       var daily = hourly * st.hours, weekly = daily * st.days, monthly = weekly * R.weeksPerMonth;
@@ -257,11 +256,11 @@
       $("#rHourly").textContent = won(hourly) + "원";
       $("#rVs").textContent = (monthly / minMonthly).toFixed(1) + "배";
       $("#rFormula").innerHTML =
-        "통화 <b>" + Math.round(60 * st.ratio / 100) + "분</b> × <b>" + won(R.perMinute) + "원</b>" +
-        (st.gift ? " + 선물 <b>" + won(R.giftPerHour) + "원</b>" : "") + " = 시간당 <b>" + won(hourly) + "원</b><br>" +
-        "× 하루 <b>" + st.hours + "시간</b> × 주 <b>" + st.days + "일</b> × <b>" + R.weeksPerMonth + "주</b> = 월 <b>" + won(monthly) + "원</b>";
+        "통화 <b>60분</b> × <b>" + won(R.perMinute) + "원</b>" +
+        (st.gift ? " + 선물 <b>" + won(R.giftPerHour) + "원</b>" : "") + " = 통화 1시간당 <b>" + won(hourly) + "원</b><br>" +
+        "× 하루 통화 <b>" + st.hours + "시간</b> × 주 <b>" + st.days + "일</b> × <b>" + R.weeksPerMonth + "주</b> = 월 <b>" + won(monthly) + "원</b>";
     };
-    [hours, ratio, giftCb].forEach(function (el) { el.addEventListener("input", run); el.addEventListener("change", run); });
+    [hours, giftCb].forEach(function (el) { el.addEventListener("input", run); el.addEventListener("change", run); });
     run();
   }
 

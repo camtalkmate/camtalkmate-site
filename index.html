@@ -379,26 +379,22 @@
     <div class="calc" id="calc" data-reveal>
       <div class="calc-inputs">
         <div class="field">
-          <div class="field-top"><label for="cHours">하루 접속 시간</label><output id="oHours" for="cHours">3시간</output></div>
-          <input type="range" id="cHours" min="0.5" max="12" step="0.5" value="3">
+          <div class="field-top"><label for="cHours">하루 통화 시간</label><output id="oHours" for="cHours">2시간</output></div>
+          <input type="range" id="cHours" min="0.5" max="10" step="0.5" value="2">
+          <span class="hint">앱에 접속해 있는 시간이 아니라, 실제로 영상통화를 한 시간을 넣어 주세요.</span>
         </div>
         <div class="field">
           <div class="field-top"><span class="label" id="lDays">일주일에 며칠</span></div>
           <div class="seg" id="cDays" role="group" aria-labelledby="lDays"></div>
         </div>
-        <div class="field">
-          <div class="field-top"><label for="cRatio">접속 중 실제 통화 비율</label><output id="oRatio" for="cRatio">70%</output></div>
-          <input type="range" id="cRatio" min="40" max="95" step="5" value="70">
-          <span class="hint">접속해 있어도 대기 시간이 있으니 보통 60~80%로 잡습니다.</span>
-        </div>
-        <label class="toggle"><input type="checkbox" id="cGift" checked> 선물 수익 포함 (시간당 1만원으로 보수적 가정)</label>
+        <label class="toggle"><input type="checkbox" id="cGift" checked> 선물 수익 포함 (통화 1시간당 1만원으로 보수적 가정)</label>
       </div>
       <div class="calc-result" aria-live="polite">
         <div class="res-main"><span class="lbl">예상 월 수익</span><span class="val num"><span id="rMonthly">0</span><small>원</small></span></div>
         <dl class="res-grid">
           <div><dt>하루</dt><dd id="rDaily">0원</dd></div>
           <div><dt>일주일</dt><dd id="rWeekly">0원</dd></div>
-          <div><dt>시간당</dt><dd id="rHourly">0원</dd></div>
+          <div><dt>통화 1시간당</dt><dd id="rHourly">0원</dd></div>
           <div><dt>같은 시간 최저시급 알바 대비</dt><dd id="rVs">0배</dd></div>
         </dl>
         <p class="res-formula" id="rFormula"></p>
